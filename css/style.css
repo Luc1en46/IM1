@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Poetsen+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap');
+
+:root {
+
+    --font-size: 16px;
+
+    /*farben*/
+    --bg-color: #FFEFC0;
+    --primary: #801C1C;
+    --secondary: #08294B;
+    --accent: #B2CFEC;
+
+    /*abstände*/
+    --ga-large: 2rem;
+    --ga-medium: 1rem;
+    --ga-small: 0.5rem;
+
+    /*schriften*/
+    --f-primary: "Zen Kaku Gothic New", sans-serif;
+    --f-secondary: "Poetsen One", sans-serif;
+}
+
+
+[data-theme="dark"] {
+    --bg-color: #08294b;
+    --primary: #b2cfec;
+    --secondary: #ffefc0;
+    --accent: #08294b;
+}
+
+body {
+    display: flex;
+    background-color: var(--bg-color);
+    color: var(--secondary);
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--f-primary);
+    font-size: var(--font-size);
+}
+
+main {
+    flex: 1;
+    max-width: 1200px;
+    min-width: 350px;
+    padding: 100px 200px;
+    margin: auto;
+}
+
+.topnav {
+    display: flex;
+    background: var(--primary);
+    padding: var(--ga-small) var(--ga-large);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 50px;
+}
+
+.topnav ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    margin: auto;
+    font-family: var(--f-secondary);
+    font-size: 18px;
+}
+.topnav button {
+    position: absolute;
+    right: 30px;
+    top:12.5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.topnav button svg {
+    height: 25px;
+}
+.topnav button .st0,.topnav button .st1,.topnav button .st2 {
+    fill: none;
+}
+.topnav button .st3 {
+    fill: var(--accent);
+}
+.topnav button .st1 {
+    stroke-linecap: round;
+}
+.topnav button .st1,.topnav button .st2 {
+    stroke: var(--accent);
+    stroke-width: 1.17px;
+}
+.topnav button .st4 {
+    clip-path: url(#clippath);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.bottomnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--primary);
+    color: var(--accent);
+    padding: var(--ga-small) var(--ga-large);
+    z-index: 100;
+}
+.bottomnav ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    margin: auto;
+    font-family: var(--f-secondary);
+}
+@media (max-width: 500px) {
+    .topnav ul, .bottomnav ul {
+        gap: 15px;
+    }
+
+    .topnav button {
+        position: relative;
+        right: auto;
+        top: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    main {
+        padding: 75px;
+    }
+}
