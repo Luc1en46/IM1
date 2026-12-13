@@ -197,7 +197,7 @@ h3 {
     align-items: center;
     overflow: hidden;
     height: auto;
-    width: auto;
+    /*width: auto;*/
     aspect-ratio: 5/8;
     -webkit-tap-highlight-color: transparent;
     margin: 0 auto;
