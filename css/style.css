@@ -43,8 +43,8 @@ main {
     max-width: 1000px;
     width: 75vw;
     margin: auto;
-    padding: 15px;
-    padding-bottom: 30px;
+    padding: 30px 15px;
+    /*padding-bottom: 30px;*/
 }
 
 .title {
@@ -195,18 +195,28 @@ h3 {
 .slider {
     display: flex;
     align-items: center;
+    justify-content: center;
     overflow: hidden;
     height: auto;
-    /*width: auto;*/
+    width: 90cqi;
     aspect-ratio: 5/8;
-    -webkit-tap-highlight-color: transparent;
-    margin: 0 auto;
     max-width: 500px;
+    margin: 0 auto;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .img-container {
     display: flex;
+    width: 100%;
+    height: 100%;
     transition: transform 300ms ease-in-out;
+}
+
+.img-container img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .fa-solid {
@@ -237,17 +247,6 @@ h3 {
 
 /*Image Slider Handygrösse*/
 @media (max-width: 960px) {
-    /*.previous, .next {
-        top: 1000px;
-    }
-
-    .previous {
-        left: 40vw;
-    }
-
-    .next {
-        right: 40vw;
-    }*/
     .slider {
         display: none;
     }
@@ -262,10 +261,14 @@ h3 {
     }
 
     .img-container-mobile img {
+        flex: auto;
         object-fit: contain;
         width: 100%;
         height: 100%;
+        padding-bottom: 15px;
     }
+
+
 }
 
 /* Kontaktseite */

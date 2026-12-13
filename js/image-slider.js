@@ -28,12 +28,15 @@ function updateImage() {
     } else if (currImg < 1) {
         currImg = numImg;
     }
-    imgcontainer.style.transform = `translateX(-${(currImg - 1) * 500}px)`;
+    // imgcontainer.style.transform = `translateX(-${(currImg - 1) * 500}px)`;
+    const sliderWidth = document.querySelector(".slider").clientWidth;
+    imgcontainer.style.transform = `translateX(-${(currImg - 1) * sliderWidth}px)`;
+
 
     timeoutID = setTimeout(() => {
         currImg++;
         updateImage();
-    }, 2000);
+    }, 6000);
 }
 
 updateImage();
