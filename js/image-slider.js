@@ -20,7 +20,7 @@ prev.addEventListener("click", () => {
     updateImage();
 });
 
-const imgcontainer = document.querySelector(".img-container");
+const imgcontainer = document.querySelector(".img-container img");
 
 function updateImage() {
     if (currImg > numImg) {
@@ -28,9 +28,7 @@ function updateImage() {
     } else if (currImg < 1) {
         currImg = numImg;
     }
-    // imgcontainer.style.transform = `translateX(-${(currImg - 1) * 500}px)`;
-    const sliderWidth = document.querySelector(".slider").clientWidth;
-    imgcontainer.style.transform = `translateX(-${(currImg - 1) * sliderWidth}px)`;
+    imgcontainer.style.transform = `translateX(-${(currImg - 1) * 500}px)`;
 
 
     timeoutID = setTimeout(() => {
@@ -40,3 +38,6 @@ function updateImage() {
 }
 
 updateImage();
+
+
+// Noch überarbeiten. Noch nicht responsable

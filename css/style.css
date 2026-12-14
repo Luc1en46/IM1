@@ -226,7 +226,7 @@ h3 {
     opacity: 0.75;
     transition: opacity 100ms ease-in-out;
     z-index: 100;
-    width: 40px;
+    width: 50px;
 }
 
 .fa-solid:hover {
