@@ -1,10 +1,12 @@
 /*image slider*/
+const slider = document.querySelector(".slider");
 const next = document.querySelector(".next");
 const prev = document.querySelector(".previous");
+const imgcontainer = document.querySelector(".img-container");
 
-const numImg = document.querySelectorAll("img").length;
+// Zählt nur Bilder im Haupt-Container (ignoriert Logo & mobile-Container)
+const numImg = document.querySelectorAll(".img-container img").length;
 let currImg = 1;
-
 let timeoutID;
 
 next.addEventListener("click", () => {
@@ -16,11 +18,8 @@ next.addEventListener("click", () => {
 prev.addEventListener("click", () => {
     currImg--;
     clearTimeout(timeoutID);
-
     updateImage();
 });
-
-const imgcontainer = document.querySelector(".img-container img");
 
 function updateImage() {
     if (currImg > numImg) {
@@ -28,8 +27,10 @@ function updateImage() {
     } else if (currImg < 1) {
         currImg = numImg;
     }
-    imgcontainer.style.transform = `translateX(-${(currImg - 1) * 500}px)`;
 
+    // Berechnet bei jedem Klick die echte aktuelle Breite des Sliders
+    const currentWidth = slider.clientWidth;
+    imgcontainer.style.transform = `translateX(-${(currImg - 1) * currentWidth}px)`;
 
     timeoutID = setTimeout(() => {
         currImg++;
@@ -37,7 +38,10 @@ function updateImage() {
     }, 6000);
 }
 
+// Passt die Position auch an, falls das Browserfenster verkleinert/vergrößert wird
+window.addEventListener("resize", () => {
+    const currentWidth = slider.clientWidth;
+    imgcontainer.style.transform = `translateX(-${(currImg - 1) * currentWidth}px)`;
+});
+
 updateImage();
-
-
-// Noch überarbeiten. Noch nicht responsable
